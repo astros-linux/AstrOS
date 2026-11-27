@@ -22,3 +22,14 @@ systemctl enable --global gcr-ssh-agent.socket oo7-daemon.service flatpak-update
 # disable soft-reboot (base /etc is a confext)
 ln -sf /dev/null /usr/lib/systemd/system/soft-reboot.target
 ln -sf /dev/null /usr/lib/systemd/system/systemd-soft-reboot.service
+
+# sudo-rs: link to the usual names unless the package already provides them
+[ -e /usr/bin/sudo ] || ln -s sudo-rs /usr/bin/sudo
+[ -e /usr/bin/visudo ] || ln -s visudo-rs /usr/bin/visudo
+[ -e /usr/bin/sudoedit ] || ln -s sudoedit-rs /usr/bin/sudoedit
+install -d -m 750 /etc/sudoers.d
+chmod 440 /etc/sudoers-rs
+
+# fail loudly if anything is off
+/usr/bin/sudo --version | grep -q sudo-rs
+/usr/bin/visudo -c
