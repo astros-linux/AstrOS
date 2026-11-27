@@ -1,6 +1,6 @@
 (
     palette: Dark((
-        name: "cosmic-dark",
+        name: "Orbital Dark",
         bright_red: "#FFA09AFF",
         bright_green: "#5EDB8CFF",
         bright_orange: "#FFA37DFF",
@@ -71,6 +71,7 @@
     frosted_system_interface: false,
     frosted_panel: false,
     frosted_applets: false,
+    frosted_maximized_apps: false,
     alpha_map: (
         extremely_low: 0.9,
         extremely_low_2: 0.87692,
