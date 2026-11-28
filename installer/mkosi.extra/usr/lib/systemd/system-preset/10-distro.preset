@@ -5,3 +5,7 @@ enable NetworkManager.service
 
 enable systemd-confext.service
 enable systemd-sysext.service
+
+# use kmscon as default VT console instead of fbcon / agetty
+enable kmsconvt@.service
+disable getty@.service
