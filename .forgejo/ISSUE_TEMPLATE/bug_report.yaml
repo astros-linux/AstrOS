@@ -1,0 +1,46 @@
+name: Bug report
+about: Report something that doesn't work
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, what you expected, and how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: Output of `cat /etc/os-release`.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: implementation
+    attributes:
+      label: Fix
+      description: >-
+        Let others know if you plan to fix this yourself, so no one works on it twice.
+        For major changes, please wait for feedback from a dev before you start.
+      options:
+        - label: I would like to fix this myself.
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Issue requirements
+      description: >-
+        All boxes must be checked before you can open this issue. For more information,
+        see our [contribution guidelines](./AstrOS/AstrOS/src/branch/main/CONTRIBUTING.md).
+      options:
+        - label: >-
+            I wrote this issue myself.
+          required: true
+        - label: >-
+            This is not a support question. Support questions belong on our socials,
+            linked in the README.
+          required: true
+        - label: >-
+            This is not a security vulnerability. Those must be reported by email to
+            contact@astros-linux.org instead.
+          required: true
