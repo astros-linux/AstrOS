@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: mailto:contact@astros-linux.org
+    about: Do not open an issue. Email contact@astros-linux.org instead.
+  - name: Support on Discord
+    url: https://discord.gg/f38pGadC2a
+    about: Questions and help with using AstrOS.
+  - name: Support on Fluxer
+    url: https://fluxer.gg/VnbpjhmZ
+    about: Questions and help with using AstrOS.
+  - name: Support on Reddit
+    url: https://www.reddit.com/r/AstrOS_Linux
+    about: Questions, discussion and help with using AstrOS.
