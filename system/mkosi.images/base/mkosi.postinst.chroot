@@ -23,6 +23,9 @@ systemctl enable --global gcr-ssh-agent.socket oo7-daemon.service flatpak-update
 ln -sf /dev/null /usr/lib/systemd/system/soft-reboot.target
 ln -sf /dev/null /usr/lib/systemd/system/systemd-soft-reboot.service
 
+# use kmscon as default VT console instead of fbcon
+ln -sf kmsconvt@.service /usr/lib/systemd/system/autovt@.service
+
 # sudo-rs: link to the usual names unless the package already provides them
 [ -e /usr/bin/sudo ] || ln -s sudo-rs /usr/bin/sudo
 [ -e /usr/bin/visudo ] || ln -s visudo-rs /usr/bin/visudo
