@@ -17,6 +17,10 @@ enable cups.service
 enable apparmor.service
 enable switcheroo-control.service
 
+# use kmscon as default VT console instead of fbcon / agetty
+enable kmsconvt@.service
+disable getty@.service
+
 # the following services are enabled via separated .conf files. E.g. /usr/lib/systemd/system/sysinit.target.d/10-extensions.conf
 disable systemd-confext.service
 disable systemd-sysext.service
