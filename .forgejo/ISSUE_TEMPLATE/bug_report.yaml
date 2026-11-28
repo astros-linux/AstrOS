@@ -9,6 +9,11 @@ body:
     validations:
       required: true
   - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: E.g. relevant output of `journalctl -b`.
+  - type: textarea
     id: version
     attributes:
       label: Version
