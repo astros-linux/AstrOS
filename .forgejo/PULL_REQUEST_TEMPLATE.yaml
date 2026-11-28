@@ -1,0 +1,26 @@
+name: Pull Request
+about: Submit a change to this project
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe your changes and explain why they are important.
+    validations:
+      required: true
+  - type: checkboxes
+    id: requirements
+    attributes:
+      label: Contribution requirements
+      description: >-
+        All boxes must be checked before you can open this PR. For more information,
+        see our [contribution guidelines](./AstrOS/AstrOS/src/branch/main/CONTRIBUTING.md).
+      options:
+        - label: >-
+            I have declared any use of LLMs in this PR, including code, comments, and
+            descriptions, and understand that purely vibecoded contributions will not be accepted.
+          required: true
+        - label: I understand these changes in full and will be able to respond to review comments.
+          required: true
+        - label: My change is accurately described in the commit message.
+          required: true
