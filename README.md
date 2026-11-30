@@ -7,6 +7,7 @@
 [![AstrOS Forgejo](https://img.shields.io/badge/AstrOS%20Forgejo-main-green?style=flat&logo=forgejo&labelColor=fff)](https://code.astros-linux.org/AstrOS/AstrOS)
 [![Issues](https://code.astros-linux.org/AstrOS/AstrOS/badges/issues/open.svg?style=flat)](https://code.astros-linux.org/AstrOS/AstrOS/issues?state=open)
 [![GitHub](https://img.shields.io/badge/GitHub-mirror-blue?style=flat&logo=github&labelColor=fff&logoColor=24292f)](https://github.com/astros-linux/AstrOS)
+[![DistroWatch](https://img.shields.io/badge/DistroWatch-AstrOS-1e4b80?style=flat&logo=linux&labelColor=fff&logoColor=000)](https://distrowatch.com/table.php?distribution=astros)
 
 [![status-badge](https://ci.astros-linux.org/api/badges/1/status.svg?events=push%2Ccron%2Cmanual)](https://ci.astros-linux.org/repos/1)
 
