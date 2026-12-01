@@ -37,7 +37,8 @@ For users and contributors, see our [Documentation](https://astros-linux.org/ast
 ## Credits & License
 
 > [!NOTE]
-> Submodules have their own licenses, which are separate from the main license.
+> Submodules and some files from other projects have their own licenses, which are separate from the main license.
+> Full license texts are in [`LICENSES`](./LICENSES) or in their submodules.
 
 AstrOS is licensed under the **GNU General Public License v3** - see [`LICENSE`](./LICENSE).
 
@@ -47,3 +48,5 @@ The GPLv3 does not cover the AstrOS name, logo, or other brand assets in
 The repart / sysupdate configuration are highly inspired from **[ParticleOS](https://github.com/systemd/particleos)** by systemd, Thanks!
 
 Thanks to the OGC Collective for the [gamescope session](https://github.com/OpenGamingCollective/gamescope-session-steam).
+
+Thanks to [Universal Blue](https://github.com/ublue-os/brew) for the Homebrew profile script.
