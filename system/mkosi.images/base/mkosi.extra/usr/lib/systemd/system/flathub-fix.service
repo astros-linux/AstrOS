@@ -6,7 +6,7 @@ ConditionPathExists=!/var/lib/flathub-fix.done
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak update --appstream
+ExecStart=/usr/bin/flatpak update --appstream flathub
 ExecStartPost=/usr/bin/touch /var/lib/flathub-fix.done
 Restart=on-failure
 RestartSec=30
