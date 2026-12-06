@@ -1,6 +1,12 @@
 when:
   - event: push
     branch: main
+    path:
+      include:
+        - 'system/**'
+        - 'installer/**'
+        - '.woodpecker/**'
+        - '.gitmodules'
   - event: cron
     branch: main
   - event: manual
