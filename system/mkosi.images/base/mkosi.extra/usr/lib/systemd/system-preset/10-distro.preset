@@ -2,6 +2,8 @@ enable systemd-firstboot.service
 enable flathub-fix.service
 enable flatpak-update.timer
 enable gsettings-schemas-fix.service
+enable brew-proxy-setup.service
+enable brew-proxy-fix-ownership.service
 
 enable NetworkManager.service
 enable NetworkManager-wait-online.service
