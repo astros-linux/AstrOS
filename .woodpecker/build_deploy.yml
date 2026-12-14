@@ -29,7 +29,7 @@ steps:
       - printf '%s' "$MKOSI_PCR_KEY" > mkosi.pcr.key
       - printf '%s' "$MKOSI_PCR_CRT" > mkosi.pcr.crt
       - chmod 0600 mkosi.key mkosi.crt mkosi.pcr.key mkosi.pcr.crt
-      - ../tools/mkosi/bin/mkosi -f -B --workspace-directory=/woodpecker/mkosi.workspace
+      - ../tools/mkosi/bin/mkosi -f -B
     environment:
       MKOSI_KEY:
         from_secret: mkosi.key
@@ -49,7 +49,7 @@ steps:
       - unzstd -fo ./installer/mkosi.extra/images/AstrOS.raw ./system/mkosi.output/AstrOS*_x86-64.raw.zst
       - (cd ./installer/mkosi.extra/images/ && sha256sum AstrOS.raw > AstrOS.raw.sha256)
       - cd installer
-      - ../tools/mkosi/bin/mkosi -f --workspace-directory=/woodpecker/mkosi.workspace
+      - ../tools/mkosi/bin/mkosi -f
 
   - name: preparation
     image: docker.io/library/archlinux
