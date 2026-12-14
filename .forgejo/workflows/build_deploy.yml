@@ -26,7 +26,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            python3 pacman-package-manager archlinux-keyring zstd rclone
+            python3 pacman-package-manager makepkg archlinux-keyring zstd rclone
 
       - uses: actions/checkout@v7
         with:
