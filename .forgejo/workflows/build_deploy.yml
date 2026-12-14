@@ -20,13 +20,10 @@ concurrency:
 jobs:
   build-deploy:
     if: github.ref == 'refs/heads/main'
-    runs-on: debian-trixie
+    runs-on: arch-latest
     steps:
       - name: install tools
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
-            python3 pacman-package-manager makepkg archlinux-keyring zstd rclone
+        run: pacman -Syu --noconfirm --needed python git nodejs rclone
 
       - uses: actions/checkout@v7
         with:
