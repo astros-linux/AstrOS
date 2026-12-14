@@ -76,13 +76,12 @@ fi
 
 # wipe & copy the image partitions to the selected disk
 DEFS=$(mktemp -d)
-systemd-repart \
-  --dry-run=no \
-  --empty=force \
-  --seed=random \
-  --definitions="$DEFS" \
-  --copy-from="$IMAGE" \
-  "$DISK"
+if ! systemd-repart --dry-run=no --empty=force --seed=random \
+  --definitions="$DEFS" --copy-from="$IMAGE" "$DISK"; then
+  whiptail --backtitle "$BACKTITLE" --title "Installation failed" --msgbox \
+    "Writing the image to $DISK failed. The disk may now be partially written." 0 0
+  exit 1
+fi
 
 # reboot
 whiptail --backtitle "$BACKTITLE" --msgbox "Installation complete. Reboot now" 0 0
