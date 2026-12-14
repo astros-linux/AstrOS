@@ -7,6 +7,7 @@ when:
         - 'installer/**'
         - '.woodpecker/**'
         - '.gitmodules'
+        - 'tools/**'
   - event: cron
     branch: main
   - event: manual
@@ -19,7 +20,8 @@ steps:
     commands:
       - umask 022
       - chmod -R go-w .
-      - pacman -Syu --noconfirm mkosi
+      # mkosi is pinned as a submodule (tools/mkosi)
+      - pacman -Syu --noconfirm --needed python python-argcomplete systemd
       - cd system
       - trap 'rm -f mkosi.key mkosi.crt mkosi.pcr.key mkosi.pcr.crt' EXIT
       - printf '%s' "$MKOSI_KEY" > mkosi.key
@@ -27,7 +29,7 @@ steps:
       - printf '%s' "$MKOSI_PCR_KEY" > mkosi.pcr.key
       - printf '%s' "$MKOSI_PCR_CRT" > mkosi.pcr.crt
       - chmod 0600 mkosi.key mkosi.crt mkosi.pcr.key mkosi.pcr.crt
-      - mkosi -f -B --workspace-directory=/woodpecker/mkosi.workspace
+      - ../tools/mkosi/bin/mkosi -f -B --workspace-directory=/woodpecker/mkosi.workspace
     environment:
       MKOSI_KEY:
         from_secret: mkosi.key
@@ -42,12 +44,12 @@ steps:
     image: docker.io/library/archlinux
     commands:
       - umask 022
-      - pacman -Syu --noconfirm mkosi
+      - pacman -Syu --noconfirm --needed python python-argcomplete systemd
       - cp ./system/mkosi.version ./installer/
       - unzstd -fo ./installer/mkosi.extra/images/AstrOS.raw ./system/mkosi.output/AstrOS*_x86-64.raw.zst
       - (cd ./installer/mkosi.extra/images/ && sha256sum AstrOS.raw > AstrOS.raw.sha256)
       - cd installer
-      - mkosi -f --workspace-directory=/woodpecker/mkosi.workspace
+      - ../tools/mkosi/bin/mkosi -f --workspace-directory=/woodpecker/mkosi.workspace
 
   - name: preparation
     image: docker.io/library/archlinux

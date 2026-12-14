@@ -5,5 +5,17 @@
   ],
   "git-submodules": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "mkosi tags (v27.1, v28) aren't semver",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "tools/mkosi"
+      ],
+      "versioning": "loose"
+    }
+  ]
 }
