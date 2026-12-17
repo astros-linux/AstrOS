@@ -1,0 +1,93 @@
+name: build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'system/**'
+      - 'installer/**'
+      - '.forgejo/**'
+      - '.gitmodules'
+      - 'tools/**'
+  schedule:
+    - cron: '0 0 */2 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  build-deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: arch-latest
+    steps:
+      - name: install tools
+        run: pacman -Syu --noconfirm --needed python git nodejs rclone
+
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - name: build system
+        env:
+          MKOSI_KEY: ${{ secrets.MKOSI_KEY }}
+          MKOSI_CRT: ${{ secrets.MKOSI_CRT }}
+          MKOSI_PCR_KEY: ${{ secrets.MKOSI_PCR_KEY }}
+          MKOSI_PCR_CRT: ${{ secrets.MKOSI_PCR_CRT }}
+        run: |
+          umask 022
+          chmod -R go-w .
+          cd system
+          trap 'rm -f mkosi.key mkosi.crt mkosi.pcr.key mkosi.pcr.crt' EXIT
+          printf '%s' "$MKOSI_KEY" > mkosi.key
+          printf '%s' "$MKOSI_CRT" > mkosi.crt
+          printf '%s' "$MKOSI_PCR_KEY" > mkosi.pcr.key
+          printf '%s' "$MKOSI_PCR_CRT" > mkosi.pcr.crt
+          chmod 0600 mkosi.key mkosi.crt mkosi.pcr.key mkosi.pcr.crt
+          ../tools/mkosi/bin/mkosi -f -B
+
+      - name: build installer
+        run: |
+          umask 022
+          cp system/mkosi.version installer/
+          unzstd -fo installer/mkosi.extra/images/AstrOS.raw system/mkosi.output/AstrOS*_x86-64.raw.zst
+          (cd installer/mkosi.extra/images && sha256sum AstrOS.raw > AstrOS.raw.sha256)
+          cd installer
+          ../tools/mkosi/bin/mkosi -f
+
+      - name: sign
+        env:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+        run: |
+          rm -f system/mkosi.output/initrd*
+          rm -rf system/mkosi.output/base*
+          mv installer/mkosi.output/AstrOS-installer*_x86-64.raw.zst system/mkosi.output
+          cd system/mkosi.output
+          cp AstrOS-installer*.raw.zst AstrOS-installer_latest_x86-64.raw.zst
+          sha256sum -- * > SHA256SUMS
+          printf '%s' "$GPG_KEY" | gpg --batch --import
+          gpg --batch --yes --pinentry-mode loopback --detach-sign --armor -o SHA256SUMS.asc SHA256SUMS
+
+      - name: deploy
+        env:
+          RCLONE: ${{ secrets.RCLONE }}
+        run: |
+          mkdir -p ~/.config/rclone
+          printf '%s' "$RCLONE" > ~/.config/rclone/rclone.conf
+          chmod 0600 ~/.config/rclone/rclone.conf
+          cd system/mkosi.output
+
+          rclone copy . r2:astros-dl --skip-links \
+            --exclude 'SHA256SUMS*' --exclude 'AstrOS-installer_latest_*' \
+            --header-upload "Cache-Control: public, max-age=31536000"
+          rclone copy . r2:astros-dl --skip-links \
+            --include 'SHA256SUMS*' --include 'AstrOS-installer_latest_*' \
+            --header-upload "Cache-Control: public, no-cache"
+
+          # cleanup: keep only the two newest versions
+          rclone lsf r2:astros-dl --include 'AstrOS_*_x86-64*' \
+            | cut -d_ -f2 | sort -run | tail -n +3 \
+            | while read -r v; do
+                if [ -n "$v" ]; then rclone delete r2:astros-dl --include "*_${v}[._]*"; fi
+              done

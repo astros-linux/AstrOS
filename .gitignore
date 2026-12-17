@@ -2,6 +2,7 @@ mkosi.local/
 mkosi.local.conf
 mkosi.output/
 mkosi.cache/
+mkosi.workspace/
 mkosi.tools/
 mkosi.tools.manifest
 mkosi.key
