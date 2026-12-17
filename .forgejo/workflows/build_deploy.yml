@@ -78,10 +78,10 @@ jobs:
           chmod 0600 ~/.config/rclone/rclone.conf
           cd system/mkosi.output
 
-          rclone copy . r2:astros-dl \
+          rclone copy . r2:astros-dl --skip-links \
             --exclude 'SHA256SUMS*' --exclude 'AstrOS-installer_latest_*' \
             --header-upload "Cache-Control: public, max-age=31536000"
-          rclone copy . r2:astros-dl \
+          rclone copy . r2:astros-dl --skip-links \
             --include 'SHA256SUMS*' --include 'AstrOS-installer_latest_*' \
             --header-upload "Cache-Control: public, no-cache"
 
