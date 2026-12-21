@@ -8,7 +8,6 @@ disable systemd-networkd-wait-online.service
 enable bluetooth.service
 enable systemd-timesyncd.service
 enable avahi-daemon.service
-enable apparmor.service
 
 # use kmscon as default VT console instead of fbcon / agetty
 enable kmsconvt@.service
