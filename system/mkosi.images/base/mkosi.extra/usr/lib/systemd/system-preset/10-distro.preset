@@ -1,5 +1,4 @@
 enable systemd-firstboot.service
-enable gsettings-schemas-fix.service
 
 enable NetworkManager.service
 enable NetworkManager-wait-online.service
