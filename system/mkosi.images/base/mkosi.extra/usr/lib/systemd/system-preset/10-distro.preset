@@ -1,23 +1,15 @@
 enable systemd-firstboot.service
-enable flathub-fix.service
-enable flatpak-update.timer
 enable gsettings-schemas-fix.service
-enable brew-proxy-setup.service
-enable brew-proxy-fix-ownership.service
 
 enable NetworkManager.service
 enable NetworkManager-wait-online.service
 disable systemd-networkd.service
 disable systemd-networkd.socket
 disable systemd-networkd-wait-online.service
-enable cosmic-greeter.service
 enable bluetooth.service
-enable tuned-ppd.service
 enable systemd-timesyncd.service
 enable avahi-daemon.service
-enable cups.service
 enable apparmor.service
-enable switcheroo-control.service
 
 # use kmscon as default VT console instead of fbcon / agetty
 enable kmsconvt@.service

@@ -1,0 +1,7 @@
+enable flatpak-update.timer
+enable brew-proxy-setup.service
+enable brew-proxy-fix-ownership.service
+
+enable cups.service
+enable switcheroo-control.service
+enable tuned-ppd.service
