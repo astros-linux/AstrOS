@@ -1,0 +1,2 @@
+enable cosmic-greeter.service
+enable flathub-fix.service

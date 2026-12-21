@@ -1,6 +1,6 @@
 #%PAM-1.0
 
-# this is required for oo7 to work with cosmic-greeter
+# this is required for oo7
 # https://wiki.archlinux.org/title/Oo7#PAM_step
 auth       requisite    pam_nologin.so
 auth       include      system-local-login

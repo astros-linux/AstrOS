@@ -1,4 +1,4 @@
-# hide system partitions and sysexts from udisks so COSMIC Files doesn't list them
+# hide system partitions and sysexts from udisks so file managers don't list them
 
 # only handle block devices
 SUBSYSTEM!="block", GOTO="hide_system_volumes_end"
