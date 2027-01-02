@@ -67,6 +67,10 @@ jobs:
           cp AstrOS-installer*.raw.zst AstrOS-installer_latest_x86-64.raw.zst
           sha256sum -- * > SHA256SUMS
           printf '%s' "$GPG_KEY" | gpg --batch --import
+          # keep the previous version listed
+          curl -fsS --remote-name-all --output-dir /tmp https://dl.astros-linux.org/SHA256SUMS{,.asc} \
+            && gpg --verify /tmp/SHA256SUMS.asc /tmp/SHA256SUMS \
+            && grep "$(grep -o '_[0-9]\{14\}' /tmp/SHA256SUMS | sort -u | tail -n 1)" /tmp/SHA256SUMS >> SHA256SUMS
           gpg --batch --yes --pinentry-mode loopback --detach-sign --armor -o SHA256SUMS.asc SHA256SUMS
 
       - name: deploy
@@ -87,7 +91,5 @@ jobs:
 
           # cleanup: keep only the two newest versions
           rclone lsf r2:astros-dl --include 'AstrOS_*_x86-64*' \
-            | cut -d_ -f2 | sort -run | tail -n +3 \
-            | while read -r v; do
-                if [ -n "$v" ]; then rclone delete r2:astros-dl --include "*_${v}[._]*"; fi
-              done
+            | grep -o '_[0-9]\{14\}' | sort -u | head -n -2 \
+            | while read -r v; do rclone delete r2:astros-dl --include "*${v}[._]*"; done
